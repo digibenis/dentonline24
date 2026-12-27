@@ -47,6 +47,16 @@ nav.cats .wrap{display:flex;flex-wrap:wrap;justify-content:center;gap:8px;paddin
 nav.cats a{white-space:nowrap;padding:8px 15px;border-radius:999px;font-size:13px;color:var(--navy);background:var(--soft);border:1px solid transparent;transition:.2s}
 nav.cats a:hover{border-color:var(--navy)}
 nav.cats a.on{background:var(--navy);color:#fff;border-color:var(--navy)}
+nav.cats .wrap{position:relative}
+.dd{position:relative}
+.dd>a{cursor:pointer;display:inline-flex;align-items:center;gap:6px}
+.dd>a::after{content:"";width:0;height:0;border-inline-start:4px solid transparent;border-inline-end:4px solid transparent;border-top:5px solid currentColor;opacity:.75;transition:.2s}
+.dd.open>a::after{transform:rotate(180deg)}
+.dd-menu{position:absolute;top:calc(100% + 8px);right:0;min-width:210px;background:#fff;border:1px solid var(--line);border-radius:14px;box-shadow:0 18px 40px rgba(11,42,74,.16);padding:8px;display:flex;flex-direction:column;gap:2px;z-index:80;opacity:0;visibility:hidden;transform:translateY(-6px);transition:.18s}
+.dd:hover .dd-menu,.dd:focus-within .dd-menu,.dd.open .dd-menu{opacity:1;visibility:visible;transform:none}
+.dd-menu a{display:flex;align-items:center;justify-content:space-between;padding:9px 12px;border-radius:10px;font-size:13px;color:var(--navy);background:transparent;border:0;white-space:nowrap}
+.dd-menu a:hover{background:var(--soft);color:var(--navy)}
+.dd-menu a span{font-size:11px;color:var(--muted)}
 
 /* hero */
 .hero{background:linear-gradient(120deg,#f7fafd 0%,#eaf1f9 55%,#fdeef0 100%);border-bottom:1px solid var(--line);overflow:hidden}
@@ -245,12 +255,19 @@ footer a{color:#fff}
   </div>
   <nav class="cats">
     <div class="wrap">
-      <a href="#products" data-cat="یونیت صندلی">یونیت صندلی</a>
-      <a href="#products" data-cat="اتوکلاو">اتوکلاو</a>
-      <a href="#products" data-cat="اسکنر داخل دهانی">اسکنر داخل دهانی</a>
-      <a href="#products" data-cat="رادیوگرافی">رادیوگرافی</a>
-      <a href="#products" data-cat="موتور ایمپلنت">موتور ایمپلنت</a>
-      <a href="#products" data-cat="دست دوم">تجهیزات دست دوم</a>
+      <div class="dd" id="eqDd">
+        <a href="#products" data-cat="همه">تجهیزات</a>
+        <div class="dd-menu" role="menu">
+          <a href="#products" data-cat="همه">همه محصولات <span>۵۰۵</span></a>
+          <a href="#products" data-cat="یونیت صندلی">یونیت صندلی <span>۷۲</span></a>
+          <a href="#products" data-cat="اتوکلاو">اتوکلاو <span>۱۸</span></a>
+          <a href="#products" data-cat="اسکنر داخل دهانی">اسکنر داخل دهانی <span>۴۳</span></a>
+          <a href="#products" data-cat="رادیوگرافی">رادیوگرافی <span>۴۱</span></a>
+          <a href="#products" data-cat="موتور ایمپلنت">موتور ایمپلنت <span>۷۸</span></a>
+          <a href="#products" data-cat="تجهیزات جانبی">تجهیزات جانبی <span>۲۳۴</span></a>
+          <a href="#products" data-cat="دست دوم">تجهیزات دست دوم <span>۱۹</span></a>
+        </div>
+      </div>
       <a href="#mag">مقالات</a>
       <a href="#contact" data-cat="همه">تماس و سفارش</a>
     </div>
@@ -504,6 +521,13 @@ filters.addEventListener('click', e=>{
 });
 moreBtn.addEventListener('click', ()=>{ shown += PAGE; render(); });
 document.getElementById('q').addEventListener('input', e=>{ query = e.target.value.trim(); shown = PAGE; render(); });
+const eqDd=document.getElementById('eqDd');
+if(eqDd){
+  const t=eqDd.querySelector(':scope > a');
+  t.addEventListener('click',e=>{ if(window.matchMedia('(hover:none)').matches){ e.preventDefault(); eqDd.classList.toggle('open'); } else { eqDd.classList.remove('open'); } });
+  document.addEventListener('click',e=>{ if(!eqDd.contains(e.target)) eqDd.classList.remove('open'); });
+  eqDd.querySelectorAll('.dd-menu a').forEach(a=>a.addEventListener('click',()=>eqDd.classList.remove('open')));
+}
 document.querySelectorAll('nav.cats a, .cat, footer a[data-cat]').forEach(a=>{
   a.addEventListener('click', ()=>{
     activeCat = a.dataset.cat || "همه";
