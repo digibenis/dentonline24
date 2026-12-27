@@ -129,6 +129,18 @@ section{padding:56px 0}
 .srv b{display:block;font-size:15.5px;margin:8px 0 6px}
 .srv p{margin:0;font-size:13px;color:#c7d5e6}
 
+/* magazine */
+.mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mag-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
+.mag-card:hover{border-color:var(--navy);box-shadow:0 14px 30px rgba(11,42,74,.1);transform:translateY(-3px)}
+.mag-card .ph{background:#fff;aspect-ratio:16/10;display:grid;place-items:center;padding:10px;border-bottom:1px solid var(--line)}
+.mag-card .ph img{width:100%;height:100%;object-fit:contain}
+.mag-card .body{padding:16px;display:flex;flex-direction:column;gap:8px;flex:1}
+.mag-card .lbl{font-size:11.5px;color:var(--red);font-weight:700}
+.mag-card h3{margin:0;font-size:15px;line-height:1.8;color:var(--navy);font-weight:700}
+.mag-card p{margin:0;font-size:12.5px;color:var(--muted);line-height:1.9}
+.mag-card .more-link{margin-top:auto;font-size:13px;font-weight:700;color:var(--red)}
+
 /* contact */
 .contact-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}
 .contact-box{background:#fff;border:1px solid var(--line);border-radius:var(--radius);padding:26px}
@@ -186,6 +198,7 @@ footer a{color:#fff}
   .prod h3{font-size:12.5px;min-height:46px}
   .prod .price{font-size:13px}
   .why-grid,.srv-grid{grid-template-columns:1fr}
+  .mag-grid{grid-template-columns:1fr}
   .f-grid{grid-template-columns:1fr;gap:22px}
   nav.cats .wrap{gap:6px;padding:9px 12px}
   nav.cats a{font-size:12px;padding:7px 12px}
@@ -226,6 +239,7 @@ footer a{color:#fff}
       <a href="#products" data-cat="رادیوگرافی">رادیوگرافی</a>
       <a href="#products" data-cat="موتور ایمپلنت">موتور ایمپلنت</a>
       <a href="#products" data-cat="دست دوم">تجهیزات دست دوم</a>
+      <a href="#mag">مقالات</a>
       <a href="#contact" data-cat="همه">تماس و سفارش</a>
     </div>
   </nav>
@@ -298,6 +312,44 @@ footer a{color:#fff}
   </div>
 </section>
 
+<section id="mag">
+  <div class="wrap">
+    <div class="sec-head">
+      <h2>مقالات آموزشی</h2>
+      <p>راهنمای خرید و نگهداری تجهیزات دندانپزشکی</p>
+    </div>
+    <div class="mag-grid">
+      <a class="mag-card" href="article-unit.html">
+        <div class="ph"><img src="assets2/unit-vesal.webp" alt="یونیت صندلی دندانپزشکی وصال گستر طب برای مطب" loading="lazy"></div>
+        <div class="body">
+          <span class="lbl">یونیت صندلی</span>
+          <h3>راهنمای خرید یونیت صندلی دندانپزشکی؛ ۷ نکته قبل از خرید</h3>
+          <p>از تعداد شلنگ‌ها و جنس صندلی تا خدمات پس از فروش؛ چک‌لیستی برای انتخاب درست یونیت مطب.</p>
+          <span class="more-link">مطالعه مقاله ←</span>
+        </div>
+      </a>
+      <a class="mag-card" href="article-autoclave.html">
+        <div class="ph"><img src="assets3/autoclave-euronda.webp" alt="اتوکلاو دندانپزشکی یوروندا برای استریل ابزار مطب" loading="lazy"></div>
+        <div class="body">
+          <span class="lbl">اتوکلاو</span>
+          <h3>اتوکلاو کلاس B یا N؟ راهنمای انتخاب اتوکلاو مطب دندانپزشکی</h3>
+          <p>تفاوت کلاس‌ها، ظرفیت مناسب مطب و نشانه‌های یک اتوکلاو خوب؛ ساده و کاربردی توضیح داده‌ایم.</p>
+          <span class="more-link">مطالعه مقاله ←</span>
+        </div>
+      </a>
+      <a class="mag-card" href="article-used.html">
+        <div class="ph"><img src="assets4/p37134.webp" alt="یونیت صندلی دندانپزشکی دست دوم برای تجهیز مطب" loading="lazy"></div>
+        <div class="body">
+          <span class="lbl">تجهیزات دست دوم</span>
+          <h3>خرید تجهیزات دندانپزشکی دست دوم؛ چه چیزهایی را بررسی کنیم؟</h3>
+          <p>چک‌لیست تست دستگاه، قطعات یدکی و گارانتی فروشنده قبل از خرید تجهیزات کارکرده.</p>
+          <span class="more-link">مطالعه مقاله ←</span>
+        </div>
+      </a>
+    </div>
+  </div>
+</section>
+
 <section id="contact">
   <div class="wrap">
     <div class="sec-head">
@@ -351,6 +403,7 @@ footer a{color:#fff}
         <a href="#cats">دسته‌بندی‌ها</a>
         <a href="#why">چرا دنت آنلاین ۲۴</a>
         <a href="#services">خدمات ما</a>
+        <a href="#mag">مقالات آموزشی</a>
         <a href="#contact">تماس و سفارش</a>
       </div>
       <div class="f-col f-contact">
