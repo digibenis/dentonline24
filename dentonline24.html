@@ -258,14 +258,14 @@ footer a{color:#fff}
       <div class="dd" id="eqDd">
         <a href="#products" data-cat="همه">تجهیزات</a>
         <div class="dd-menu" role="menu">
-          <a href="#products" data-cat="همه">همه محصولات <span>۵۰۵</span></a>
-          <a href="#products" data-cat="یونیت صندلی">یونیت صندلی <span>۷۲</span></a>
-          <a href="#products" data-cat="اتوکلاو">اتوکلاو <span>۱۸</span></a>
-          <a href="#products" data-cat="اسکنر داخل دهانی">اسکنر داخل دهانی <span>۴۳</span></a>
-          <a href="#products" data-cat="رادیوگرافی">رادیوگرافی <span>۴۱</span></a>
-          <a href="#products" data-cat="موتور ایمپلنت">موتور ایمپلنت <span>۷۸</span></a>
-          <a href="#products" data-cat="تجهیزات جانبی">تجهیزات جانبی <span>۲۳۴</span></a>
-          <a href="#products" data-cat="دست دوم">تجهیزات دست دوم <span>۱۹</span></a>
+          <a href="#products" data-cat="همه">همه محصولات</a>
+          <a href="#products" data-cat="یونیت صندلی">یونیت صندلی</a>
+          <a href="#products" data-cat="اتوکلاو">اتوکلاو</a>
+          <a href="#products" data-cat="اسکنر داخل دهانی">اسکنر داخل دهانی</a>
+          <a href="#products" data-cat="رادیوگرافی">رادیوگرافی</a>
+          <a href="#products" data-cat="موتور ایمپلنت">موتور ایمپلنت</a>
+          <a href="#products" data-cat="تجهیزات جانبی">تجهیزات جانبی</a>
+          <a href="#products" data-cat="دست دوم">تجهیزات دست دوم</a>
         </div>
       </div>
       <a href="#mag">مقالات</a>
@@ -301,13 +301,13 @@ footer a{color:#fff}
   <div class="wrap">
     <div class="sec-head">
       <h2>محصولات و قیمت‌ها</h2>
-      <p>قیمت‌ها به تومان است · ۵۰۵ محصول از دنتال‌استوک</p>
+      <p>قیمت‌ها به تومان است</p>
     </div>
     <div class="filters" id="filters"></div>
     <div class="count-line" id="count"></div>
     <div class="grid" id="grid"></div>
     <div class="more-wrap"><button class="btn btn-navy" id="more" type="button">نمایش محصولات بیشتر</button></div>
-    <div class="note">قیمت‌ها برای نمونه و برداشت از بازار در دی ۱۴۰۵ است و ممکن است تغییر کند.</div>
+    <div class="note">قیمت‌ها برای نمونه است و ممکن است تغییر کند.</div>
   </div>
 </section>
 
@@ -499,6 +499,8 @@ function card(p){
 function render(){
   filters.innerHTML = cats.map(c=>`<button data-c="${c}" class="${c===activeCat?'on':''}">${c}</button>`).join('');
   const list = filtered();
+  const isAll = activeCat === "همه" && !query;
+  countEl.style.display = isAll ? 'none' : '';
   countEl.textContent = faNum(list.length) + ' محصول پیدا شد';
   if(!list.length){
     grid.innerHTML = `<div class="empty">محصولی با این مشخصات پیدا نشد. عبارت دیگری را امتحان کنید.</div>`;
