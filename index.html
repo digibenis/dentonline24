@@ -131,7 +131,7 @@ section{padding:56px 0}
 .srv p{margin:0;font-size:13px;color:#c7d5e6}
 
 /* magazine */
-.mag-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+.mag-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:16px}
 .mag-card{background:#fff;border:1px solid var(--line);border-radius:var(--radius);overflow:hidden;display:flex;flex-direction:column;transition:.2s}
 .mag-card:hover{border-color:var(--navy);box-shadow:0 14px 30px rgba(11,42,74,.1);transform:translateY(-3px)}
 .mag-card .ph{background:#fff;aspect-ratio:16/10;display:grid;place-items:center;padding:10px;border-bottom:1px solid var(--line)}
@@ -177,6 +177,7 @@ footer a{color:#fff}
 
 @media(max-width:980px){
   .f-grid{grid-template-columns:1fr 1fr}
+  .mag-grid{grid-template-columns:repeat(2,1fr)}
   .hero .wrap{grid-template-columns:1fr;padding:36px 18px}
   .hero-art{height:260px;order:-1}
   .cat-grid{grid-template-columns:repeat(3,1fr)}
@@ -329,6 +330,15 @@ footer a{color:#fff}
       <p>راهنمای خرید و نگهداری تجهیزات دندانپزشکی</p>
     </div>
     <div class="mag-grid">
+      <a class="mag-card" href="article-clinic-setup.html">
+        <div class="ph"><img src="assets/mag/clinic-setup.webp" alt="مطب دندانپزشکی مدرن با یونیت صندلی، چراغ و تجهیزات استریل" loading="lazy"></div>
+        <div class="body">
+          <span class="lbl">تجهیز مطب</span>
+          <h3>تجهیز مطب دندانپزشکی از صفر؛ راهنمای گام‌به‌گام برای شروع کار</h3>
+          <p>ترتیب خرید دستگاه‌ها، اولویت‌بندی بودجه و اشتباه‌های رایج در تجهیز مطب تازه‌کارها.</p>
+          <span class="more-link">مطالعه مقاله ←</span>
+        </div>
+      </a>
       <a class="mag-card" href="article-unit.html">
         <div class="ph"><img src="assets2/unit-karen.webp" alt="یونیت صندلی دندانپزشکی برای مطب" loading="lazy"></div>
         <div class="body">
