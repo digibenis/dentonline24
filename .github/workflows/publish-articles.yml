@@ -1,0 +1,25 @@
+name: Update article pages
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-articles.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update articles
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o article-clinic-setup.html "https://envs.sh/eGtzlqRb.html"
+          curl -fsSL --retry 3 -o article-maintenance.html "https://envs.sh/nNmJRkbs.html"
+          curl -fsSL --retry 3 -o article-scanner.html "https://envs.sh/yPXFkiqT.html"
+          curl -fsSL --retry 3 -o article-xray.html "https://envs.sh/FLeavGfF.html"
+          git config user.name "DigiBenis"
+          git config user.email "Digibenis@gmail.com"
+          git add article-*.html
+          git diff --cached --quiet || git commit -m "Update article pages: new links and contact details"
+          git push
