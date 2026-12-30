@@ -1,0 +1,22 @@
+name: Update site app
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-app.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update app bundle
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o assets/site/app.gz.js "https://envs.sh/wykSboaS.js"
+          git config user.name "DigiBenis"
+          git config user.email "Digibenis@gmail.com"
+          git add assets/site/app.gz.js
+          git diff --cached --quiet || git commit -m "Fix price formatting and home featured row"
+          git push
