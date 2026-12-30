@@ -1,0 +1,65 @@
+name: Publish site files
+on:
+  push:
+    paths:
+      - '.github/workflows/publish-site.yml'
+  workflow_dispatch:
+permissions:
+  contents: write
+jobs:
+  publish:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Download built site
+        run: |
+          set -euo pipefail
+          curl -fsSL --retry 3 -o /tmp/index.gz "https://envs.sh/4xglwgRV.gz"
+          gzip -dc /tmp/index.gz > index.html
+          mkdir -p assets/site
+          curl -fsSL --retry 3 -o assets/site/style.gz.js "https://envs.sh/ans93eHI.js"
+          curl -fsSL --retry 3 -o assets/site/data.gz.js "https://envs.sh/ybFnjSSM.js"
+          curl -fsSL --retry 3 -o assets/site/app.gz.js "https://envs.sh/edDQbkQL.js"
+      - name: Write README and redirect page
+        run: |
+          cat > README.md <<'EOF'
+          # دنت آنلاین ۲۴ — فروشگاه و خدمات تجهیزات دندانپزشکی
+
+          سایت تک‌صفحه‌ای (SPA) با مسیریابی hash برای فروشگاه و خدمات تجهیزات دندانپزشکی.
+
+          ## بخش‌ها
+          - خانه با هدر مدرن (بدون بنر بزرگ)، دسترسی سریع و دسته‌بندی تجهیزات
+          - فروشگاه با جست‌وجو، فیلتر دسته‌بندی، وضعیت نو/دست دوم، محدوده قیمت و مرتب‌سازی
+          - صفحه محصول با معرفی، مشخصات، محصولات مرتبط و اسکیما Product
+          - سبد خرید و ثبت سفارش با کد پیگیری DO
+          - سرویس و تعمیر با فرم درخواست و کد پیگیری SR
+          - برنامه سرویس ماهانه با سه پلن و فرم مشاوره پلن (PL)
+          - مشاوره خرید «دستگاه مناسب مطب من را پیشنهاد بده» با پیشنهاد اولیه و کد CS
+          - مقالات، سوالات متداول، پیگیری سفارش و سرویس و صفحه تماس
+
+          ## ساختار
+          - `index.html` صفحه اصلی، متاها و اسکیما
+          - `assets/site/style.gz.js` استایل فشرده
+          - `assets/site/data.js` داده محصولات (نام، دسته، تصویر، قیمت مطابق کاتالوگ قبلی)
+          - `assets/site/app.js` منطق سایت
+          - `assets4/` تصاویر محصولات، `assets2/` لوگو و تصاویر، `assets/mag/` تصاویر مقالات
+          - `article-*.html` مقالات
+
+          ## نکات
+          - فرم‌ها و سبد خرید در مرورگر (localStorage) ذخیره می‌شوند و برای نهایی‌شدن، خلاصه در واتس‌اپ ارسال می‌شود.
+          - قیمت پلن‌های نگهداری و اقلام بدون قیمت «تماس بگیرید» است.
+          - شماره‌ها: ۰۹۱۰۵۹۲۹۷۹۵ و ۰۹۱۹۲۴۷۷۴۳۵ (هر دو با واتس‌اپ) — ایمیل: Digibenis@gmail.com
+
+          نمونه‌کار طراحی سایت توسط DigiBenis – digibenis.ir
+          EOF
+          cat > dentonline24.html <<'EOF'
+          <!DOCTYPE html>
+          <html lang="fa" dir="rtl"><head><meta charset="utf-8"><title>دنت آنلاین ۲۴</title><meta http-equiv="refresh" content="0; url=index.html"><link rel="canonical" href="https://digibenis.github.io/dentonline24/"></head><body><p>در حال انتقال به <a href="index.html">دنت آنلاین ۲۴</a>…</p></body></html>
+          EOF
+      - name: Commit files
+        run: |
+          git config user.name "DigiBenis"
+          git config user.email "Digibenis@gmail.com"
+          git add index.html assets/site README.md dentonline24.html
+          git diff --cached --quiet || git commit -m "Rebuild Dent Online 24: storefront, product pages, cart, services, plans, consult, FAQ and tracking"
+          git push
