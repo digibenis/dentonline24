@@ -1,0 +1,33 @@
+name: Add footer credit
+on: push
+permissions:
+  contents: write
+jobs:
+  update:
+    runs-on: ubuntu-latest
+    if: github.actor != 'github-actions[bot]'
+    steps:
+      - uses: actions/checkout@v4
+      - name: Update footer
+        run: |
+          python3 - <<'PY'
+          from pathlib import Path
+          line='طراحی سایت و سئو: <a href="https://digibenis.ir" target="_blank" rel="noopener">DigiBenis</a>'
+          p=Path('index.html')
+          s=p.read_text(encoding='utf-8')
+          old='<span>نمونه‌کار طراحی سایت توسط <a href="https://digibenis.ir" target="_blank" rel="noopener">DigiBenis – digibenis.ir</a></span></div></div></footer>'
+          assert s.count(old)==1, s.count(old)
+          p.write_text(s.replace(old, old.replace('</span></div></div></footer>', '</span><span>'+line+'</span></div></div></footer>')), encoding='utf-8')
+          for f in ['article-clinic-setup.html','article-maintenance.html','article-scanner.html','article-xray.html']:
+              q=Path(f)
+              t=q.read_text(encoding='utf-8')
+              o='<span>نمونه‌کار طراحی سایت توسط <a href="https://digibenis.ir" target="_blank" rel="noopener">DigiBenis – digibenis.ir</a></span></div></footer>'
+              assert t.count(o)==1, (f, t.count(o))
+              q.write_text(t.replace(o, o.replace('</span></div></footer>', '</span><span>'+line+'</span></div></footer>')), encoding='utf-8')
+          Path('.github/workflows/_add-credit.yml').unlink()
+          PY
+          git config user.name 'github-actions[bot]'
+          git config user.email '41898282+github-actions[bot]@users.noreply.github.com'
+          git add -A
+          git commit -m 'Add DigiBenis credit line to footer'
+          git push
